@@ -1,0 +1,47 @@
+import java.util.*;
+public class UniversityEnrollment {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter your name: ");
+            String name = sc.nextLine();
+            
+            System.out.print("Enter your age: ");
+            int age = sc.nextInt();
+            
+            System.out.print("Enter your 5-digit Course ID: ");
+            int courseId = sc.nextInt();
+            
+            System.out.print("Enter number of credits: ");
+            int credits = sc.nextInt();
+
+            System.out.println();
+
+
+            if (age >= 17 && age <= 30) {
+                if (courseId >= 10000 && courseId <= 99999) {
+                    if (credits >= 1 && credits <= 30) {
+                        System.out.println("Enrollment Successful!");
+                        System.out.println("Student Name: " + name);
+                        System.out.println("Age: " + age);
+                        System.out.println("Course ID: " + courseId);
+                        System.out.println("Credits: " + credits);
+                    } else {
+                        System.out.println("Invalid number of credits. Must be between 1 and 30.");
+                    }
+                } else {
+                    System.out.println("Invalid Course ID. Must be a 5-digit number.");
+                }
+            } else {
+                System.out.println("Invalid age. Must be between 17 and 30.");
+            }
+
+        } catch (Exception e) {
+            System.out.println("Invalid input. Please enter numeric values for age, course ID, and credits.");
+        }
+        sc.close();
+    }
+}
+    
+
